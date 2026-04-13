@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Brief": {
+      "title": "Production Brief",
+      "description": "Contact form submissions from potential clients.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "contact": { "type": "string" },
+        "productionType": { "type": "string" },
+        "targetRegion": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed"] }
+      },
+      "required": ["name", "contact", "description", "createdAt"]
+    },
+    "Post": {
+      "title": "Community Post",
+      "description": "Discussion posts in the community dashboard.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "region": { "type": "string" },
+        "body": { "type": "string" },
+        "likes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "body", "region", "createdAt"]
+    },
+    "Review": {
+      "title": "Client Review",
+      "description": "Testimonials and ratings from clients.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "location": { "type": "string" },
+        "rating": { "type": "number" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "rating", "body", "createdAt"]
+    },
+    "Site": {
+      "title": "Location Site",
+      "description": "Curated location points for the map.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "region": { "type": "string" },
+        "type": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "region", "type", "lat", "lng"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/briefs/{briefId}": {
+      "schema": "Brief",
+      "description": "Production brief submissions."
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Community discussion posts."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Client reviews."
+    },
+    "/sites/{siteId}": {
+      "schema": "Site",
+      "description": "Curated location sites."
+    }
+  }
+}

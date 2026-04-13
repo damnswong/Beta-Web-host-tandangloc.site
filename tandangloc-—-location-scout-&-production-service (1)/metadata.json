@@ -1,0 +1,6 @@
+{
+  "name": "TandangLoc — Location Scout & Production Service",
+  "description": "Jasa scouting location, equipment rental, dan tenaga ahli produksi untuk Film, TVC, dan Event di wilayah Tapal Kuda, Jawa Timur.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
